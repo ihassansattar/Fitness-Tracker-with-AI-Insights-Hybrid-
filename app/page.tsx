@@ -1,96 +1,47 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { WorkoutForm } from '@/components/workout-form';
-import { AITipDisplay } from '@/components/ai-tip-display';
-import { WorkoutStatsCard } from '@/components/workout-stats';
-import { RecentWorkouts } from '@/components/recent-workouts';
-import { StreakDisplay } from '@/components/streak-display';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Activity, History } from 'lucide-react';
-import { Workout, AITip } from '@/lib/types';
-import { sampleWorkouts, sampleTips } from '@/lib/workout-data';
-import { generateAITip } from '@/lib/ai-tips';
-import { calculateWorkoutStats } from '@/lib/workout-utils';
-import { saveWorkouts, loadWorkouts, saveAITips, loadAITips, initializeAppData } from '@/lib/storage';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Activity, ArrowRight, BarChart3, Brain, Target, Users, Zap } from 'lucide-react';
 import Link from 'next/link';
 
-export default function HomePage() {
-  const [workouts, setWorkouts] = useState<Workout[]>([]);
-  const [aiTips, setAiTips] = useState<AITip[]>([]);
-  const [latestTip, setLatestTip] = useState<AITip | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+export default function LandingPage() {
+  const [isHovered, setIsHovered] = useState(false);
 
-  // Initialize with data from localStorage or sample data
-  useEffect(() => {
-    const { workouts: storedWorkouts, tips: storedTips } = initializeAppData();
-
-    // If no stored data, use sample data
-    if (storedWorkouts.length === 0) {
-      setWorkouts(sampleWorkouts);
-      setAiTips(sampleTips);
-      // Save sample data to localStorage
-      saveWorkouts(sampleWorkouts);
-      saveAITips(sampleTips);
-    } else {
-      setWorkouts(storedWorkouts);
-      setAiTips(storedTips);
+  const features = [
+    {
+      icon: Brain,
+      title: "AI-Powered Insights",
+      description: "Get personalized workout recommendations and health tips based on your fitness data."
+    },
+    {
+      icon: BarChart3,
+      title: "Advanced Analytics",
+      description: "Track your progress with detailed charts, streaks, and performance metrics."
+    },
+    {
+      icon: Target,
+      title: "Goal Tracking",
+      description: "Set fitness goals and monitor your progress with smart milestone tracking."
+    },
+    {
+      icon: Zap,
+      title: "15+ Workout Types",
+      description: "Log any type of workout from running and cycling to yoga and strength training."
     }
+  ];
 
-    // Set latest tip
-    const allTips = storedTips.length > 0 ? storedTips : sampleTips;
-    if (allTips.length > 0) {
-      setLatestTip(allTips[allTips.length - 1]);
-    }
-
-    setIsLoading(false);
-  }, []);
-
-  // Save workouts to localStorage whenever workouts change
-  useEffect(() => {
-    if (!isLoading && workouts.length > 0) {
-      saveWorkouts(workouts);
-    }
-  }, [workouts, isLoading]);
-
-  // Save AI tips to localStorage whenever tips change
-  useEffect(() => {
-    if (!isLoading && aiTips.length > 0) {
-      saveAITips(aiTips);
-    }
-  }, [aiTips, isLoading]);
-
-  const handleAddWorkout = (workoutData: Omit<Workout, 'id' | 'date'>) => {
-    const newWorkout: Workout = {
-      ...workoutData,
-      id: Date.now().toString(),
-      date: new Date(),
-    };
-
-    // Generate AI tip with workout history for personalization
-    const aiTip = generateAITip(newWorkout, workouts);
-
-    // Update state
-    setWorkouts(prev => [newWorkout, ...prev]);
-    setAiTips(prev => [aiTip, ...prev]);
-    setLatestTip(aiTip);
-  };
-
-  const stats = calculateWorkoutStats(workouts);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
-        <div className="text-center">
-          <Activity className="h-8 w-8 animate-spin text-primary mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading your fitness data...</p>
-        </div>
-      </div>
-    );
-  }
+  const stats = [
+    { number: "10K+", label: "Active Users" },
+    { number: "50K+", label: "Workouts Logged" },
+    { number: "95%", label: "Success Rate" },
+    { number: "24/7", label: "AI Support" }
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+      {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -100,49 +51,138 @@ export default function HomePage() {
                 FitTracker
               </h1>
             </div>
-            <Button variant="outline" asChild>
-              <Link href="/history">
-                <History className="h-4 w-4 mr-2" />
-                View History
-              </Link>
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" asChild>
+                <Link href="/auth/login">
+                  Sign In
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href="/auth/register">
+                  Get Started
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="space-y-8">
-          {/* Hero Section */}
+      {/* Hero Section */}
+      <section className="relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              Track Your Fitness Journey
+            <h1 className="text-5xl font-bold text-gray-900 sm:text-6xl lg:text-7xl">
+              Transform Your
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"> Fitness Journey</span>
+            </h1>
+            <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto">
+              Track workouts, get AI-powered insights, and achieve your fitness goals with the most intelligent fitness tracker.
+            </p>
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+              <Button
+                size="lg"
+                className="text-lg px-8 py-6"
+                asChild
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+              >
+                <Link href="/auth/register">
+                  Start Your Journey
+                  <ArrowRight className={`ml-2 h-5 w-5 transition-transform ${isHovered ? 'translate-x-1' : ''}`} />
+                </Link>
+              </Button>
+              <Button variant="outline" size="lg" className="text-lg px-8 py-6" asChild>
+                <Link href="/auth/login">
+                  Sign In
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16 bg-white/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-3xl font-bold text-gray-900">{stat.number}</div>
+                <div className="text-gray-600">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900">
+              Why Choose FitTracker?
             </h2>
-            <p className="mt-4 text-lg text-gray-600">
-              Log workouts, get AI-powered tips, and monitor your progress
+            <p className="mt-4 text-xl text-gray-600">
+              Everything you need to achieve your fitness goals
             </p>
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <Card key={index} className="border-0 shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center mb-4">
+                    <feature.icon className="h-6 w-6 text-white" />
+                  </div>
+                  <CardTitle className="text-xl">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-base">
+                    {feature.description}
+                  </CardDescription>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          {/* Stats Overview */}
-          <WorkoutStatsCard stats={stats} />
+      {/* CTA Section */}
+      <section className="py-24 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold text-white mb-4">
+            Ready to Start Your Fitness Journey?
+          </h2>
+          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            Join thousands of users who are already achieving their fitness goals with AI-powered insights.
+          </p>
+          <Button
+            size="lg"
+            variant="secondary"
+            className="text-lg px-8 py-6"
+            asChild
+          >
+            <Link href="/auth/register">
+              Get Started Free
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+        </div>
+      </section>
 
-          {/* Main Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Workout Form */}
-            <div className="lg:col-span-2">
-              <WorkoutForm onSubmit={handleAddWorkout} />
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Activity className="h-8 w-8 text-primary" />
+              <span className="text-xl font-bold">FitTracker</span>
             </div>
-
-            {/* Right Sidebar - AI Tips and Streak */}
-            <div className="space-y-6">
-              <AITipDisplay tip={latestTip} />
-              <StreakDisplay stats={stats} />
+            <div className="text-gray-400">
+              © 2024 FitTracker. All rights reserved.
             </div>
           </div>
-
-          {/* Recent Workouts */}
-          <RecentWorkouts workouts={workouts} limit={5} />
         </div>
-      </main>
+      </footer>
     </div>
   );
 }
