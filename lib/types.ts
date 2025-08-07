@@ -40,6 +40,9 @@ export interface Workout {
   notes?: string;
   date: Date;
   details?: WorkoutDetails;
+  assignedTo?: string;
+  priority?: 'low' | 'medium' | 'high';
+  status?: 'planned' | 'in-progress' | 'completed';
 }
 
 export interface AITip {
@@ -60,6 +63,9 @@ export interface WorkoutStats {
   longestStreak: number;
   workoutsThisWeek: number;
   workoutsThisMonth: number;
+  mostCommonType: string;
+  workoutTypeCounts: Record<string, number>;
+  averageDuration: number;
 }
 
 export interface Goal {

@@ -131,13 +131,27 @@ export function calculateWorkoutStats(workouts: Workout[]): WorkoutStats {
       longestStreak: 0,
       workoutsThisWeek: 0,
       workoutsThisMonth: 0,
+      mostCommonType: 'None',
+      workoutTypeCounts: {},
+      averageDuration: 0,
     };
   }
 
   const totalDuration = workouts.reduce((sum, w) => sum + w.duration, 0);
   const totalCalories = workouts.reduce((sum, w) => sum + (w.calories || 0), 0);
 
-  // Calculate favorite workout type
+  // Calculate workout type counts and most common type
+  const workoutTypeCounts = workouts.reduce((acc, workout) => {
+    const typeLabel = getWorkoutTypeLabel(workout.type);
+    acc[typeLabel] = (acc[typeLabel] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const mostCommonType = Object.entries(workoutTypeCounts).reduce((a, b) =>
+    workoutTypeCounts[a[0]] > workoutTypeCounts[b[0]] ? a : b
+  )[0];
+
+  // Calculate favorite workout type (keeping for backward compatibility)
   const typeCounts = workouts.reduce((acc, workout) => {
     acc[workout.type] = (acc[workout.type] || 0) + 1;
     return acc;
@@ -164,6 +178,9 @@ export function calculateWorkoutStats(workouts: Workout[]): WorkoutStats {
   const workoutsThisWeek = workouts.filter(w => isThisWeek(new Date(w.date))).length;
   const workoutsThisMonth = workouts.filter(w => isThisMonth(new Date(w.date))).length;
 
+  // Calculate average duration
+  const averageDuration = Math.round(totalDuration / workouts.length);
+
   return {
     totalWorkouts: workouts.length,
     totalDuration,
@@ -174,6 +191,9 @@ export function calculateWorkoutStats(workouts: Workout[]): WorkoutStats {
     longestStreak,
     workoutsThisWeek,
     workoutsThisMonth,
+    mostCommonType,
+    workoutTypeCounts,
+    averageDuration,
   };
 }
 

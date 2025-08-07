@@ -121,38 +121,6 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
         ))}
       </div>
 
-      {/* Intensity Badge */}
-      <Card className="w-full">
-        <CardContent className="p-6">
-          <div className="flex items-center justify-between">
-            <div className="space-y-1">
-              <p className="text-sm font-medium text-muted-foreground">
-                Average Intensity
-              </p>
-              <div className="flex items-center gap-2">
-                <Badge
-                  variant="secondary"
-                  className={
-                    stats.averageIntensity === 'High' ? 'bg-red-100 text-red-800 border-red-200' :
-                      stats.averageIntensity === 'Medium' ? 'bg-yellow-100 text-yellow-800 border-yellow-200' :
-                        stats.averageIntensity === 'Low' ? 'bg-green-100 text-green-800 border-green-200' :
-                          'bg-gray-100 text-gray-800 border-gray-200'
-                  }
-                >
-                  {stats.averageIntensity}
-                </Badge>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Workout intensity level
-              </p>
-            </div>
-            <div className="p-3 rounded-full bg-slate-50">
-              <TrendingUp className="h-6 w-6 text-slate-600" />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
       {/* Quick insights */}
       {stats.totalWorkouts > 0 && (
         <div className="flex gap-4">
