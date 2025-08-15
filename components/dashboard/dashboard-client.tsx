@@ -5,6 +5,7 @@ import { WorkoutForm } from '@/components/workout-form';
 import { Workout, AITip } from '@/lib/types';
 import { generateAITip } from '@/lib/ai-tips';
 import { saveWorkouts, saveAITips } from '@/lib/storage';
+import { useToast } from '@/hooks/use-toast';
 
 interface DashboardClientProps {
     initialWorkouts: Workout[];
@@ -17,12 +18,12 @@ export function DashboardClient({
 }: DashboardClientProps) {
     const [workouts, setWorkouts] = useState<Workout[]>(initialWorkouts);
     const [aiTips, setAiTips] = useState<AITip[]>(initialAiTips);
+    const { toast } = useToast();
 
-    const handleAddWorkout = (workoutData: Omit<Workout, 'id' | 'date'>) => {
+    const handleAddWorkout = (workoutData: Omit<Workout, 'id'>) => {
         const newWorkout: Workout = {
             ...workoutData,
             id: Date.now().toString(),
-            date: new Date(),
         };
 
         // Generate AI tip with workout history for personalization
@@ -36,8 +37,11 @@ export function DashboardClient({
         saveWorkouts([newWorkout, ...workouts]);
         saveAITips([aiTip, ...aiTips]);
 
-        // You could add a toast notification here
-        console.log('Workout added successfully!');
+        // Toast confirmation
+        toast({
+            title: 'Workout added',
+            description: aiTip.tip,
+        });
     };
 
     return (

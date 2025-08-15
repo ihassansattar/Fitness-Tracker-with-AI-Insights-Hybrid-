@@ -15,11 +15,11 @@ export function StreakDisplay({ stats }: StreakDisplayProps) {
 
     // Calculate streak fire level
     const getStreakLevel = (streak: number) => {
-        if (streak >= 30) return { level: 'legendary', color: 'text-purple-600', bgColor: 'bg-purple-50', emoji: '🔥' };
-        if (streak >= 14) return { level: 'expert', color: 'text-orange-600', bgColor: 'bg-orange-50', emoji: '⚡' };
+        if (streak >= 30) return { level: 'legendary', color: 'text-orange-600', bgColor: 'bg-orange-50', emoji: '🔥' };
+        if (streak >= 14) return { level: 'expert', color: 'text-rose-600', bgColor: 'bg-rose-50', emoji: '⚡' };
         if (streak >= 7) return { level: 'advanced', color: 'text-red-600', bgColor: 'bg-red-50', emoji: '💪' };
-        if (streak >= 3) return { level: 'building', color: 'text-yellow-600', bgColor: 'bg-yellow-50', emoji: '🌟' };
-        if (streak >= 1) return { level: 'starter', color: 'text-green-600', bgColor: 'bg-green-50', emoji: '✨' };
+        if (streak >= 3) return { level: 'building', color: 'text-amber-600', bgColor: 'bg-amber-50', emoji: '🌟' };
+        if (streak >= 1) return { level: 'starter', color: 'text-orange-600', bgColor: 'bg-orange-50', emoji: '✨' };
         return { level: 'none', color: 'text-gray-600', bgColor: 'bg-gray-50', emoji: '💤' };
     };
 
@@ -114,7 +114,7 @@ export function StreakDisplay({ stats }: StreakDisplayProps) {
                             <div>
                                 <p className="text-sm text-muted-foreground">Personal Best</p>
                                 <div className="flex items-baseline gap-1">
-                                    <p className="text-2xl font-bold text-purple-600">
+                                    <p className="text-2xl font-bold text-orange-600">
                                         {longestStreak}
                                     </p>
                                     <span className="text-sm text-muted-foreground">
@@ -122,8 +122,8 @@ export function StreakDisplay({ stats }: StreakDisplayProps) {
                                     </span>
                                 </div>
                             </div>
-                            <div className="p-2 rounded-full bg-purple-50">
-                                <Award className="h-5 w-5 text-purple-600" />
+                            <div className="p-2 rounded-full bg-orange-50">
+                                <Award className="h-5 w-5 text-orange-600" />
                             </div>
                         </div>
                     </CardContent>
@@ -136,44 +136,29 @@ export function StreakDisplay({ stats }: StreakDisplayProps) {
                             <div className="space-y-1">
                                 <p className="text-sm text-muted-foreground">This Week</p>
                                 <div className="flex items-baseline gap-1">
-                                    <p className="text-2xl font-bold text-blue-600">
+                                    <p className="text-2xl font-bold text-rose-600">
                                         {workoutsThisWeek}
                                     </p>
                                     <span className="text-sm text-muted-foreground">/7</span>
                                 </div>
                                 <Progress value={weeklyProgress} className="h-1" />
                             </div>
-                            <div className="p-2 rounded-full bg-blue-50">
-                                <Calendar className="h-5 w-5 text-blue-600" />
+                            <div className="p-2 rounded-full bg-rose-50">
+                                <Calendar className="h-5 w-5 text-rose-600" />
                             </div>
                         </div>
                     </CardContent>
                 </Card>
             </div>
 
-            {/* Streak Tips */}
-            {currentStreak === 0 && (
-                <Card className="border-dashed border-2">
-                    <CardContent className="p-4 text-center">
-                        <Target className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
-                        <p className="text-sm text-muted-foreground mb-2">
-                            Start your first streak!
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                            Complete a workout today to begin building consistency
-                        </p>
-                    </CardContent>
-                </Card>
-            )}
-
             {currentStreak >= 1 && currentStreak < 3 && (
-                <Card className="bg-blue-50 border-blue-200">
+                <Card className="bg-orange-50 border-orange-200">
                     <CardContent className="p-4 text-center">
-                        <div className="text-blue-600 text-2xl mb-2">🎯</div>
-                        <p className="text-sm text-blue-800 font-medium mb-1">
-                            You're building momentum!
+                        <div className="text-orange-600 text-2xl mb-2">🎯</div>
+                        <p className="text-sm text-orange-800 font-medium mb-1">
+                            You&apos;re building momentum!
                         </p>
-                        <p className="text-xs text-blue-700">
+                        <p className="text-xs text-orange-700">
                             Reach 3 days to establish a habit pattern
                         </p>
                     </CardContent>
@@ -181,14 +166,14 @@ export function StreakDisplay({ stats }: StreakDisplayProps) {
             )}
 
             {currentStreak >= 7 && (
-                <Card className="bg-gradient-to-r from-yellow-50 to-orange-50 border-orange-200">
+                <Card className="bg-orange-50 border-orange-200">
                     <CardContent className="p-4 text-center">
                         <div className="text-orange-600 text-2xl mb-2">🏆</div>
                         <p className="text-sm text-orange-800 font-medium mb-1">
                             Outstanding commitment!
                         </p>
                         <p className="text-xs text-orange-700">
-                            You've proven that consistency creates results
+                            You&apos;ve proven that consistency creates results
                         </p>
                     </CardContent>
                 </Card>

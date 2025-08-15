@@ -115,7 +115,6 @@ export function FitnessCalendar({
                 assignedTo: formData.assignedTo,
                 priority: formData.priority,
                 status: formData.status,
-                date: selectedDate || new Date(),
             };
 
             onWorkoutAdded?.(workoutData);
@@ -178,11 +177,11 @@ export function FitnessCalendar({
     const getWorkoutStatusIcon = (workout: Workout) => {
         switch (workout.status) {
             case 'completed':
-                return <CheckCircle2 className="h-3 w-3 text-green-500 flex-shrink-0" />;
+                return <CheckCircle2 className="h-3 w-3 text-orange-500 flex-shrink-0" />;
             case 'in-progress':
-                return <Play className="h-3 w-3 text-yellow-500 flex-shrink-0" />;
+                return <Play className="h-3 w-3 text-amber-500 flex-shrink-0" />;
             default:
-                return <Clock className="h-3 w-3 text-blue-500 flex-shrink-0" />;
+                return <Clock className="h-3 w-3 text-rose-500 flex-shrink-0" />;
         }
     };
 
@@ -195,11 +194,11 @@ export function FitnessCalendar({
             case 'high':
                 return 'bg-red-500/10 text-red-400';
             case 'medium':
-                return 'bg-yellow-500/10 text-yellow-400';
+                return 'bg-amber-500/10 text-amber-400';
             case 'low':
-                return 'bg-green-500/10 text-green-400';
+                return 'bg-orange-500/10 text-orange-400';
             default:
-                return 'bg-blue-500/10 text-blue-400';
+                return 'bg-rose-500/10 text-rose-400';
         }
     };
 
@@ -267,9 +266,9 @@ export function FitnessCalendar({
                                 className={cn(
                                     "min-h-[100px] p-2 border rounded-md transition-colors duration-200",
                                     isCurrentMonth
-                                        ? "bg-white cursor-pointer hover:border-gray-500"
+                                        ? "bg-white cursor-pointer hover:border-orange-500"
                                         : "bg-gray-50 opacity-60 cursor-not-allowed",
-                                    isCurrentDay && "ring-2 ring-blue-500"
+                                    isCurrentDay && "ring-2 ring-orange-500"
                                 )}
                                 onClick={() => handleDateClick(date)}
                             >
@@ -285,7 +284,7 @@ export function FitnessCalendar({
                                         {format(date, 'd')}
                                     </span>
                                     {dayWorkouts.length > 0 && (
-                                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-500/10 text-xs font-medium text-blue-400">
+                                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/10 text-xs font-medium text-orange-400">
                                             {dayWorkouts.length}
                                         </span>
                                     )}
@@ -342,15 +341,15 @@ export function FitnessCalendar({
                 <div className="mt-4 pt-4 border-t">
                     <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground">
                         <div className="flex items-center gap-1">
-                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
                             <span>Completed</span>
                         </div>
                         <div className="flex items-center gap-1">
-                            <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                            <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
                             <span>In Progress</span>
                         </div>
                         <div className="flex items-center gap-1">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <div className="w-2 h-2 bg-rose-500 rounded-full"></div>
                             <span>Planned</span>
                         </div>
                     </div>

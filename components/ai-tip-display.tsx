@@ -25,14 +25,14 @@ export function AITipDisplay({ tip }: AITipDisplayProps) {
 
   const getCategoryColor = (category: AITip['category']) => {
     const colors = {
-      hydration: 'bg-blue-100 text-blue-800 border-blue-200',
-      recovery: 'bg-green-100 text-green-800 border-green-200',
-      form: 'bg-purple-100 text-purple-800 border-purple-200',
+      hydration: 'bg-orange-100 text-orange-800 border-orange-200',
+      recovery: 'bg-orange-100 text-orange-800 border-orange-200',
+      form: 'bg-orange-100 text-orange-800 border-orange-200',
       nutrition: 'bg-orange-100 text-orange-800 border-orange-200',
-      motivation: 'bg-pink-100 text-pink-800 border-pink-200',
-      safety: 'bg-red-100 text-red-800 border-red-200',
-      progress: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    };
+      motivation: 'bg-orange-100 text-orange-800 border-orange-200',
+      safety: 'bg-orange-100 text-orange-800 border-orange-200',
+      progress: 'bg-orange-100 text-orange-800 border-orange-200',
+    } as const;
     return colors[category];
   };
 
@@ -45,51 +45,51 @@ export function AITipDisplay({ tip }: AITipDisplayProps) {
       motivation: '💪',
       safety: '⚠️',
       progress: '📈',
-    };
+    } as const;
     return icons[category];
   };
 
-  const getCategoryGradient = (category: AITip['category']) => {
-    const gradients = {
-      hydration: 'from-blue-50 to-cyan-50 border-blue-200',
-      recovery: 'from-green-50 to-emerald-50 border-green-200',
-      form: 'from-purple-50 to-violet-50 border-purple-200',
-      nutrition: 'from-orange-50 to-amber-50 border-orange-200',
-      motivation: 'from-pink-50 to-rose-50 border-pink-200',
-      safety: 'from-red-50 to-pink-50 border-red-200',
-      progress: 'from-emerald-50 to-teal-50 border-emerald-200',
-    };
-    return gradients[category];
+  const getCategoryBackground = (category: AITip['category']) => {
+    const backgrounds = {
+      hydration: 'bg-orange-50 border-orange-200',
+      recovery: 'bg-orange-50 border-orange-200',
+      form: 'bg-orange-50 border-orange-200',
+      nutrition: 'bg-orange-50 border-orange-200',
+      motivation: 'bg-orange-50 border-orange-200',
+      safety: 'bg-orange-50 border-orange-200',
+      progress: 'bg-orange-50 border-orange-200',
+    } as const;
+    return backgrounds[category];
   };
 
   const getCategoryTextColor = (category: AITip['category']) => {
     const colors = {
-      hydration: 'text-blue-900',
-      recovery: 'text-green-900',
-      form: 'text-purple-900',
+      hydration: 'text-orange-900',
+      recovery: 'text-orange-900',
+      form: 'text-orange-900',
       nutrition: 'text-orange-900',
-      motivation: 'text-pink-900',
-      safety: 'text-red-900',
-      progress: 'text-emerald-900',
-    };
+      motivation: 'text-orange-900',
+      safety: 'text-orange-900',
+      progress: 'text-orange-900',
+    } as const;
     return colors[category];
   };
 
   const getCategoryAccentColor = (category: AITip['category']) => {
     const colors = {
-      hydration: 'text-blue-600',
-      recovery: 'text-green-600',
-      form: 'text-purple-600',
+      hydration: 'text-orange-600',
+      recovery: 'text-orange-600',
+      form: 'text-orange-600',
       nutrition: 'text-orange-600',
-      motivation: 'text-pink-600',
-      safety: 'text-red-600',
-      progress: 'text-emerald-600',
-    };
+      motivation: 'text-orange-600',
+      safety: 'text-orange-600',
+      progress: 'text-orange-600',
+    } as const;
     return colors[category];
   };
 
   return (
-    <Card className={`bg-gradient-to-br ${getCategoryGradient(tip.category)} shadow-sm hover:shadow-md transition-shadow`}>
+    <Card className={`${getCategoryBackground(tip.category)} shadow-sm hover:shadow-md transition-shadow`}>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">

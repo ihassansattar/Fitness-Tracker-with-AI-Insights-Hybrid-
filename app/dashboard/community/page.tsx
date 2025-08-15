@@ -108,9 +108,9 @@ export default function CommunityPage() {
 
     const getLevelColor = (level: string) => {
         switch (level) {
-            case 'Elite': return 'bg-purple-100 text-purple-800';
-            case 'Advanced': return 'bg-blue-100 text-blue-800';
-            case 'Intermediate': return 'bg-green-100 text-green-800';
+            case 'Elite': return 'bg-orange-100 text-orange-800';
+            case 'Advanced': return 'bg-rose-100 text-rose-800';
+            case 'Intermediate': return 'bg-amber-100 text-amber-800';
             case 'Beginner': return 'bg-gray-100 text-gray-800';
             default: return 'bg-gray-100 text-gray-800';
         }
@@ -209,7 +209,7 @@ export default function CommunityPage() {
                                                 <AvatarFallback>{member.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                                             </Avatar>
                                             {member.isOnline && (
-                                                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                                                <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-orange-500 rounded-full border-2 border-white"></div>
                                             )}
                                         </div>
                                         <div>

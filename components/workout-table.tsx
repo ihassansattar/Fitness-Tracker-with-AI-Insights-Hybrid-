@@ -22,19 +22,19 @@ export function WorkoutTable({ workouts }: WorkoutTableProps) {
 
   const filteredWorkouts = workouts.filter(workout => {
     const matchesSearch = workout.notes?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         workout.type.toLowerCase().includes(searchTerm.toLowerCase());
+      workout.type.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = filterType === 'all' || workout.type === filterType;
     const matchesIntensity = filterIntensity === 'all' || workout.intensity === filterIntensity;
-    
+
     return matchesSearch && matchesType && matchesIntensity;
   });
 
   const getIntensityColor = (intensity: Workout['intensity']) => {
     const colors = {
-      low: 'bg-green-100 text-green-800',
-      medium: 'bg-yellow-100 text-yellow-800',
+      low: 'bg-orange-100 text-orange-800',
+      medium: 'bg-amber-100 text-amber-800',
       high: 'bg-red-100 text-red-800',
-    };
+    } as const;
     return colors[intensity];
   };
 

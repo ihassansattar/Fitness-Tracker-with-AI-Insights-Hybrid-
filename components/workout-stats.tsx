@@ -16,8 +16,8 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
       title: 'Total Workouts',
       value: stats.totalWorkouts,
       icon: Calendar,
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50',
+      color: 'text-rose-600',
+      bgColor: 'bg-rose-50',
       suffix: '',
       description: 'All time',
     },
@@ -25,8 +25,8 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
       title: 'Total Duration',
       value: formatDuration(stats.totalDuration),
       icon: Activity,
-      color: 'text-green-600',
-      bgColor: 'bg-green-50',
+      color: 'text-orange-600',
+      bgColor: 'bg-orange-50',
       suffix: '',
       description: 'Time exercised',
     },
@@ -34,8 +34,8 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
       title: 'Calories Burned',
       value: stats.totalCalories.toLocaleString(),
       icon: Flame,
-      color: 'text-orange-600',
-      bgColor: 'bg-orange-50',
+      color: 'text-amber-600',
+      bgColor: 'bg-amber-50',
       suffix: 'cal',
       description: 'Total burned',
     },
@@ -43,8 +43,8 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
       title: 'Current Streak',
       value: stats.currentStreak,
       icon: Zap,
-      color: 'text-yellow-600',
-      bgColor: 'bg-yellow-50',
+      color: 'text-rose-600',
+      bgColor: 'bg-rose-50',
       suffix: stats.currentStreak === 1 ? 'day' : 'days',
       description: 'Keep it up!',
     },
@@ -52,8 +52,8 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
       title: 'Longest Streak',
       value: stats.longestStreak,
       icon: Award,
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50',
+      color: 'text-orange-600',
+      bgColor: 'bg-orange-50',
       suffix: stats.longestStreak === 1 ? 'day' : 'days',
       description: 'Personal best',
     },
@@ -61,8 +61,8 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
       title: 'This Week',
       value: stats.workoutsThisWeek,
       icon: Target,
-      color: 'text-emerald-600',
-      bgColor: 'bg-emerald-50',
+      color: 'text-rose-600',
+      bgColor: 'bg-rose-50',
       suffix: stats.workoutsThisWeek === 1 ? 'workout' : 'workouts',
       description: 'Weekly progress',
     },
@@ -89,17 +89,17 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
   return (
     <div className="space-y-6">
       {/* Main Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {statItems.map((item) => (
           <Card key={item.title} className="relative overflow-hidden hover:shadow-md transition-shadow">
-            <CardContent className="p-6">
+            <CardContent className="p-4 lg:p-5">
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
                   <p className="text-sm font-medium text-muted-foreground">
                     {item.title}
                   </p>
                   <div className="flex items-baseline gap-1">
-                    <p className="text-2xl font-bold">
+                    <p className="text-lg sm:text-xl font-bold">
                       {item.value}
                     </p>
                     {item.suffix && (
@@ -112,8 +112,8 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
                     {item.description}
                   </p>
                 </div>
-                <div className={`p-3 rounded-full ${item.bgColor}`}>
-                  <item.icon className={`h-6 w-6 ${item.color}`} />
+                <div className={`p-2 rounded-full ${item.bgColor}`}>
+                  <item.icon className={`h-5 w-5 ${item.color}`} />
                 </div>
               </div>
             </CardContent>
@@ -123,11 +123,11 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
 
       {/* Quick insights */}
       {stats.totalWorkouts > 0 && (
-        <div className="flex gap-4">
-          <Card className="border-l-4 border-l-blue-500 flex-1">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Card className="border-l-4 border-l-rose-500">
             <CardContent className="p-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-blue-600">
+                <p className="text-xl sm:text-2xl font-bold text-rose-600">
                   {Math.round(stats.totalDuration / stats.totalWorkouts)}
                 </p>
                 <p className="text-sm text-muted-foreground">
@@ -137,10 +137,10 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-l-green-500 flex-1">
+          <Card className="border-l-4 border-l-orange-500">
             <CardContent className="p-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-green-600">
+                <p className="text-xl sm:text-2xl font-bold text-orange-600">
                   {stats.totalCalories > 0 ? Math.round(stats.totalCalories / stats.totalWorkouts) : 0}
                 </p>
                 <p className="text-sm text-muted-foreground">
@@ -150,10 +150,10 @@ export function WorkoutStatsCard({ stats }: WorkoutStatsProps) {
             </CardContent>
           </Card>
 
-          <Card className="border-l-4 border-l-purple-500 flex-1">
+          <Card className="border-l-4 border-l-amber-500">
             <CardContent className="p-4">
               <div className="text-center">
-                <p className="text-2xl font-bold text-purple-600">
+                <p className="text-xl sm:text-2xl font-bold text-amber-600">
                   {stats.workoutsThisWeek > 0 ? (stats.workoutsThisWeek / 7 * 100).toFixed(0) : 0}%
                 </p>
                 <p className="text-sm text-muted-foreground">

@@ -17,10 +17,10 @@ export function RecentActivity({ workouts, limit = 5 }: RecentActivityProps) {
 
     const getIntensityColor = (intensity: string) => {
         switch (intensity) {
-            case 'high': return 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-300';
-            case 'medium': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-300';
-            case 'low': return 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300';
-            default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-300';
+            case 'high': return 'bg-red-100 text-red-800';
+            case 'medium': return 'bg-amber-100 text-amber-800';
+            case 'low': return 'bg-orange-100 text-orange-800';
+            default: return 'bg-gray-100 text-gray-800';
         }
     };
 
@@ -50,16 +50,16 @@ export function RecentActivity({ workouts, limit = 5 }: RecentActivityProps) {
             <CardContent>
                 <div className="space-y-4">
                     {recentWorkouts.map((workout) => (
-                        <div key={workout.id} className="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                        <div key={workout.id} className="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
                             <div className="flex-shrink-0">
-                                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-lg">
+                                <div className="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center text-white text-lg">
                                     {getWorkoutIcon(workout.type)}
                                 </div>
                             </div>
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <p className="text-sm font-medium text-gray-900 dark:text-white">
+                                        <p className="text-sm font-medium text-gray-900">
                                             {getWorkoutTypeLabel(workout.type)}
                                         </p>
                                         <div className="flex items-center space-x-2 mt-1">

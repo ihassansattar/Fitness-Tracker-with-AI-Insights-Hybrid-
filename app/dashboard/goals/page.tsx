@@ -214,8 +214,8 @@ export default function GoalsPage() {
                                     <div className="flex items-center justify-between">
                                         <Target className="h-5 w-5 text-primary" />
                                         <span className={`text-xs px-2 py-1 rounded-full ${daysLeft < 7 ? 'bg-red-100 text-red-800' :
-                                            daysLeft < 14 ? 'bg-yellow-100 text-yellow-800' :
-                                                'bg-green-100 text-green-800'
+                                            daysLeft < 14 ? 'bg-amber-100 text-amber-800' :
+                                                'bg-orange-100 text-orange-800'
                                             }`}>
                                             {daysLeft} days left
                                         </span>
@@ -259,11 +259,11 @@ export default function GoalsPage() {
                     <h2 className="text-xl font-semibold text-gray-900 mb-4">Completed Goals</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {completedGoals.map((goal) => (
-                            <Card key={goal.id} className="bg-green-50 border-green-200">
+                            <Card key={goal.id} className="bg-orange-50 border-orange-200">
                                 <CardHeader>
                                     <div className="flex items-center justify-between">
-                                        <Trophy className="h-5 w-5 text-green-600" />
-                                        <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800">
+                                        <Trophy className="h-5 w-5 text-orange-600" />
+                                        <span className="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800">
                                             Completed
                                         </span>
                                     </div>
@@ -273,7 +273,7 @@ export default function GoalsPage() {
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="text-sm text-green-700">
+                                    <div className="text-sm text-orange-700">
                                         🎉 Congratulations! You achieved your goal!
                                     </div>
                                 </CardContent>

@@ -16,7 +16,7 @@ export function CalendarClient({ initialWorkouts }: CalendarClientProps) {
         const newWorkout: Workout = {
             ...workoutData,
             id: `workout-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-            date: workoutData.date,
+            date: new Date(),
         };
 
         const updatedWorkouts = [...workouts, newWorkout];

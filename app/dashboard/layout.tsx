@@ -24,6 +24,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 interface DashboardLayoutProps {
     children: ReactNode;
@@ -96,7 +97,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     return (
         <div className="min-h-screen bg-indigo-50">
             {/* Top Navigation Bar */}
-            <header className="sticky top-0 z-40 w-full border-b bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-gray-200/50 dark:border-gray-700/50">
+            <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-xl border-gray-200/50">
                 <div className="flex h-16 items-center justify-between px-4 lg:px-6">
                     {/* Mobile menu button */}
                     <Button
@@ -110,20 +111,19 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
                     {/* Logo */}
                     <div className="flex items-center space-x-3 mr-6">
-                        <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl">
+                        <div className="flex items-center justify-center w-10 h-10 bg-orange-500 rounded-xl">
                             <Activity className="h-6 w-6 text-white" />
                         </div>
                         <div className="hidden sm:block">
-                            <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            <h1 className="text-xl font-bold text-orange-600">
                                 FitTracker
                             </h1>
                         </div>
                     </div>
 
                     {/* Right side actions */}
-                    <div className="flex items-center space-x-3">
-                        {/* Notifications */}
-                        <Button variant="ghost" size="sm" className="relative">
+                    <div className="flex items-center space-x-6 gap-3">
+                        <Button variant="ghost" size="sm" className="relative rounded-full">
                             <Bell className="h-5 w-5" />
                             <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs">
                                 3
@@ -134,9 +134,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="ghost" className="relative h-9 w-9 rounded-full">
-                                    <Avatar className="h-9 w-9 ring-2 ring-blue-100 dark:ring-blue-900">
+                                    <Avatar className="h-9 w-9 ring-2 ring-orange-100">
                                         <AvatarImage src="/api/placeholder/36/36" alt="User" />
-                                        <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white">
+                                        <AvatarFallback className="bg-orange-500 text-white">
                                             JD
                                         </AvatarFallback>
                                     </Avatar>
@@ -170,11 +170,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 {isMobileMenuOpen && (
                     <div className="fixed inset-0 z-50 lg:hidden">
                         <div className="fixed inset-0 bg-black/20" onClick={() => setIsMobileMenuOpen(false)} />
-                        <div className="fixed left-0 top-0 z-50 h-full w-72 bg-white dark:bg-gray-900 shadow-xl">
+                        <div className="fixed left-0 top-0 z-50 h-full w-72 bg-white shadow-xl">
                             <div className="flex h-full flex-col">
                                 <div className="flex items-center justify-between p-4 border-b">
                                     <div className="flex items-center space-x-3">
-                                        <div className="flex items-center justify-center w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg">
+                                        <div className="flex items-center justify-center w-8 h-8 bg-orange-500 rounded-lg">
                                             <Activity className="h-5 w-5 text-white" />
                                         </div>
                                         <span className="font-semibold">FitTracker</span>
@@ -198,8 +198,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                                                 className={cn(
                                                     "flex items-center space-x-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200",
                                                     isActive
-                                                        ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg"
-                                                        : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                                                        ? "bg-orange-500 text-white shadow-lg"
+                                                        : "text-gray-700 hover:bg-gray-100"
                                                 )}
                                                 onClick={() => setIsMobileMenuOpen(false)}
                                             >
@@ -226,8 +226,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 )}
 
                 {/* Desktop Sidebar */}
-                <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 lg:z-50 lg:pt-16">
-                    <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-r border-gray-200/50 dark:border-gray-700/50 px-6 pb-4">
+                <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 z-40 lg:pt-16">
+                    <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white/80 backdrop-blur-xl border-r border-gray-200/50 px-6 pb-4">
                         <nav className="flex flex-1 flex-col pt-8">
                             <ul role="list" className="flex flex-1 flex-col gap-y-7">
                                 <li>
@@ -241,14 +241,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                                                         className={cn(
                                                             "group flex gap-x-3 rounded-xl p-3 text-sm leading-6 font-semibold transition-all duration-200",
                                                             isActive
-                                                                ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg"
-                                                                : "text-gray-700 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800"
+                                                                ? "bg-orange-500 text-white shadow-lg"
+                                                                : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
                                                         )}
                                                     >
                                                         <item.icon
                                                             className={cn(
                                                                 "h-6 w-6 shrink-0",
-                                                                isActive ? "text-white" : "text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300"
+                                                                isActive ? "text-white" : "text-gray-400 group-hover:text-gray-600"
                                                             )}
                                                         />
                                                         <span className="truncate">{item.name}</span>
@@ -260,16 +260,16 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                                 </li>
 
                                 <li className="mt-auto">
-                                        <Separator />
-                                        <Button
-                                            onClick={handleLogout}
-                                            variant="outline"
-                                            size="sm"
-                                            className="w-full mt-3 p-5"
-                                        >
-                                            <LogOut className="mr-2 h-4 w-4" />
-                                            Sign Out
-                                        </Button>
+                                    <Separator />
+                                    <Button
+                                        onClick={handleLogout}
+                                        variant="outline"
+                                        size="sm"
+                                        className="w-full mt-3 p-5"
+                                    >
+                                        <LogOut className="mr-2 h-4 w-4" />
+                                        Sign Out
+                                    </Button>
                                 </li>
                             </ul>
                         </nav>

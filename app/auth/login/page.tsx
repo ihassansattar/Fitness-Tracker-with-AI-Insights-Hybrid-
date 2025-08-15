@@ -58,7 +58,7 @@ function LoginForm() {
             <div className="text-center space-y-2">
                 <div className="flex items-center justify-center gap-2 mb-4">
                     <Activity className="h-8 w-8 text-primary" />
-                    <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-rose-600 bg-clip-text text-transparent">
                         FitTracker
                     </h1>
                 </div>

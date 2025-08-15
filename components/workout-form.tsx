@@ -11,12 +11,10 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Dumbbell, Plus, ChevronDown, ChevronUp } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { Workout, WorkoutType } from '@/lib/types';
-import { getWorkoutIcon, getWorkoutTypeLabel, getWorkoutCategory, estimateCaloriesBurned } from '@/lib/workout-utils';
+import { getWorkoutCategory, estimateCaloriesBurned } from '@/lib/workout-utils';
 
 const workoutSchema = z.object({
   type: z.enum([
@@ -26,10 +24,14 @@ const workoutSchema = z.object({
   ] as const, {
     required_error: 'Please select a workout type.',
   }),
+  date: z.coerce.date({ required_error: 'Please pick a date.' }),
   duration: z.coerce.number().min(1, 'Duration must be at least 1 minute').max(480, 'Duration cannot exceed 8 hours'),
   intensity: z.enum(['low', 'medium', 'high'], {
     required_error: 'Please select intensity level.',
   }),
+  status: z.enum(['planned', 'in-progress', 'completed']).default('completed'),
+  priority: z.enum(['low', 'medium', 'high']).default('medium'),
+  assignedTo: z.string().max(50).optional(),
   calories: z.coerce.number().min(0).max(2000).optional(),
   notes: z.string().max(200, 'Notes cannot exceed 200 characters').optional(),
 
@@ -47,7 +49,7 @@ const workoutSchema = z.object({
 type WorkoutFormData = z.infer<typeof workoutSchema>;
 
 interface WorkoutFormProps {
-  onSubmit: (workout: Omit<Workout, 'id' | 'date'>) => void;
+  onSubmit: (workout: Omit<Workout, 'id'>) => void;
 }
 
 export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
@@ -59,8 +61,11 @@ export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
     resolver: zodResolver(workoutSchema),
     defaultValues: {
       type: undefined,
+      date: new Date(),
       duration: undefined,
       intensity: undefined,
+      status: 'completed',
+      priority: 'medium',
       calories: undefined,
       notes: '',
     },
@@ -81,12 +86,16 @@ export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
   const handleSubmit = async (data: WorkoutFormData) => {
     setIsSubmitting(true);
     try {
-      const workoutData: Omit<Workout, 'id' | 'date'> = {
+      const workoutData: Omit<Workout, 'id'> = {
         type: data.type,
+        date: data.date,
         duration: data.duration,
         intensity: data.intensity,
         calories: data.calories,
         notes: data.notes,
+        assignedTo: data.assignedTo,
+        priority: data.priority,
+        status: data.status,
         details: {
           sets: data.sets,
           reps: data.reps,
@@ -114,7 +123,7 @@ export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
       }
 
       onSubmit(workoutData);
-      form.reset();
+      form.reset({ type: undefined, date: new Date(), duration: undefined, intensity: undefined, status: 'completed', priority: 'medium', calories: undefined, notes: '' });
       setShowAdvanced(false);
     } finally {
       setIsSubmitting(false);
@@ -154,8 +163,8 @@ export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
   const filteredTypes = selectedCategory === 'all' ? allWorkoutTypes : workoutsByCategory[selectedCategory as keyof typeof workoutsByCategory];
 
   const intensityLevels = [
-    { value: 'low', label: 'Low', color: 'bg-green-100 text-green-800' },
-    { value: 'medium', label: 'Medium', color: 'bg-yellow-100 text-yellow-800' },
+    { value: 'low', label: 'Low', color: 'bg-orange-100 text-orange-800' },
+    { value: 'medium', label: 'Medium', color: 'bg-amber-100 text-amber-800' },
     { value: 'high', label: 'High', color: 'bg-red-100 text-red-800' },
   ];
 
@@ -186,37 +195,55 @@ export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
-            {/* Workout Type Selection */}
-            <FormField
-              control={form.control}
-              name="type"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Workout Type</FormLabel>
-                  <div className="space-y-3">
+            {/* Workout Type & Date */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <FormField
+                control={form.control}
+                name="type"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Workout Type</FormLabel>
+                    <div className="space-y-3">
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select workout type" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {filteredTypes.map((type) => (
+                            <SelectItem key={type.value} value={type.value}>
+                              <div className="flex items-center gap-2">
+                                <span>{type.emoji}</span>
+                                <span>{type.label}</span>
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select workout type" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {filteredTypes.map((type) => (
-                          <SelectItem key={type.value} value={type.value}>
-                            <div className="flex items-center gap-2">
-                              <span>{type.emoji}</span>
-                              <span>{type.label}</span>
-                            </div>
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+              <FormField
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Date</FormLabel>
+                    <FormControl>
+                      <Input type="date" value={field.value ? new Date(field.value).toISOString().slice(0, 10) : ''} onChange={(e) => field.onChange(e.target.value)} />
+                    </FormControl>
+                    <FormDescription>
+                      When did/will this workout occur?
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             {/* Basic Fields */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -273,6 +300,66 @@ export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
 
               <FormField
                 control={form.control}
+                name="status"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Status</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select status" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="planned">Planned</SelectItem>
+                        <SelectItem value="in-progress">In Progress</SelectItem>
+                        <SelectItem value="completed">Completed</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="priority"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Priority</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select priority" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="low">Low</SelectItem>
+                        <SelectItem value="medium">Medium</SelectItem>
+                        <SelectItem value="high">High</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="assignedTo"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Assign To (optional)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., John" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
                 name="calories"
                 render={({ field }) => (
                   <FormItem>
@@ -298,30 +385,6 @@ export function WorkoutForm({ onSubmit }: WorkoutFormProps) {
                     </div>
                     <FormDescription>
                       Estimated calories burned (optional)
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="perceivedExertion"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Perceived Exertion (1-10)</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="number"
-                        placeholder="5"
-                        min="1"
-                        max="10"
-                        {...field}
-                        className="text-right"
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      How hard did it feel? (1=very easy, 10=max effort)
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
